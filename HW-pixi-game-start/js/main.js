@@ -214,10 +214,9 @@ function gameLoop(){
   // #1 - Calculate "delta time"
     let dt = 1/ app.ticker.FPS;
     if (dt > 1/12) dt = 1/12;
-
     
   // #2 - Move Ship
-    
+    let mousePosition
 
   // #3 - Move Circles
 
