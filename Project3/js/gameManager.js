@@ -15,7 +15,7 @@ async function setupGame(){
     //Set up game area (set to 1000x600 for now)
     await game.init({width: 1000, height: 600});
 
-    document.body.appendChild(game.canvas)
+    document.body.appendChild(game.canvas);
 
     //Establish reference to stage and scene width/height
     stage = game.stage;
