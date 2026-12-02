@@ -6,6 +6,8 @@ class Ship extends PIXI.Sprite{
 
         this.x = x;
         this.y = y;
+
+        
     }
 }
 
