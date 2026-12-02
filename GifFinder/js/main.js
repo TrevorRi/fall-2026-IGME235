@@ -53,6 +53,10 @@ function dataLoaded(e){
     console.log(xhr.responseText);
 
     let obj = JSON.parse(xhr.responseText);
+
+
+    console.log(obj);
+
     if (!obj.data || obj.data.length == 0){
         document.querySelector("#status").innerHTML = "<b> No result found for '" + displayTerm + "'</b>"
         return;

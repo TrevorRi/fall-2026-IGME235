@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <p>
+        <b>Process- </b>
+        <br>
+        My site operates through initially attempting to load the data present in local storage for the user, if there are values 
+        then set them as the current values and if none exist the default values are assigned. Then, the events are created for the user pressing the submit button, or changing the values for 
+        category or difficulty, with the former calling the generateButtonClicked method, and the later saving those altered values to local storage. The user is then
+        given the chance to input their desired values for the several options present, such as category, difficulty, number of questions and type of question. Then, the user 
+        presses the button to generate questions, and if all values are valid, is presented with those questions listed in a column format. This is accomplished through the 
+        generateButtonClicked method making an XML request to the Open DB Trivia API, with the user's desired values. The website then takes those results, creates both div elements 
+        and radio buttons for representing both the question and answer choices. If the question is a multiple choice question, the data is also run through the 
+        randomize answers method, which additionally calls the helper method getRandomInteger to ensure that the answers are randomly distributed, with each answer choice (A-D) having the ability 
+        to be the correct answer. The radio buttons are then linked to call the checkAnswer method upon being changed, which then determines whether or not the user has 
+        selected the correct value, and if so display the correct answer highlighted in green. Otherwise, the player must have selected an incorrect value, and the correct 
+        answer is still highlighted in green, but the player's selection is then also highlighted in red. 
+
+        <hr>
+
+        <b>Where to find special stuff- </b>
+        <br>
+        Upon clicking one of the radio buttons present on the page after generating questions, corresponding to an answer, the player is either presented with the correct answer being highlighted if their answer is correct, or the correct answer and the incorrect answer they chose if their answer is incorrect. Additionally, the player is then locked from altering the values of that question, to prevent resubmissions of answers.
+
+        <hr>
+
+        <b>How I met the requirements- </b>
+        <br>
+        My project meets the requirements through its inclusion of multiple inputs that the user is capable of altering to cater the results to their desire. The user can use drop down option menus to alter the type of question (multiple choice or true/false), difficulty (easy, medium or hard), and category from several options available. Additionally, the user can type out their own value for how many questions to create, through a text box, with any extraneous values defaulting to 50. Additionally, the user can interact with the page by answering the questions that are generated, using radio buttons, with the correct answer being displayed upon selecting an option. My page features a relatively simplistic layout and design, but expands and responds naturally to generating question values and presents information in a clear way to the user. Furthermore, the player is always made aware of the current state of the site through text displaying result generation status and if there were any errors in generation. 
+
+        <hr>
+
+        <b>Self-Applied grade- </b><br>
+        As part of this project, I feel that my Self-given grade would be an A or A-, as while there are some issues with my program and areas that I had to cut from my proposal, I feel that overall it still seeks to not only meet but also go above and beyond the expectations in some aspects in trying to fulfil its purpose.
+
+        <hr>
+
+        <b>Source Links-</b>
+        <br>
+
+        API Link-<br>
+        As part of this project I used the Open Trivia DB API for my website, the link to which can be found at 
+        https://opentdb.com/ 
+
+        <br>
+
+        Replace Method-
+        <br>
+        As part of this project I did research into the replace method to experiment with sanitizing the values of the questions for special characters (such as “, %, &, etc)
+
+        The final implementation I went with borrowed largely from the function present below, although with alterations for my particular case.
+
+        <br>
+    
+        https://www.tutorialspoint.com/article/write-a-regular-expression-to-remove-all-special-characters-from-a-javascript-string 
+
+        <br>
+        <br>
+
+        Font Links-
+        As part of this project I did use Google Fonts to find unique fonts for customizing my website, the links to which are below
+
+        <br>
+        <a href = "https://fonts.google.com/specimen/Squada+One">Squad One Font</a>
+
+        <br>
+        <a href = " https://fonts.google.com/specimen/Cambay?categoryFilters=Feeling:%2FExpressive%2FCalm&lang=en_Latn&preview.lang=en_Latn ">Cambay Font</a>
+       
+
+        <hr>
+        <br>
+        Generative AI Notice-
+
+        <br>
+        As part of this project I did not use Generative AI for any code creation whatsoever, however I did do large amounts of research into 
+        elements such as the replace method, and how the Open Trivia DB API works, and while doing so I did utilize the AI summary of results present
+        for several searches, although I did still read through the sources that were linked, and again, made no use of the generated code provided.
+
+    </p>    
+
+</body>

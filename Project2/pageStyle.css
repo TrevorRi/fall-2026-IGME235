@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Cambay:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Squada+One&display=swap');
+
+
+
+html{
+    background-color: rgb(194, 226, 254);
+    font-family: "Cambay", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/*Setting up grid container for overall content of page*/
+#mainContainer{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 1fr 1fr auto 1fr;
+
+    grid-template-areas: 
+    'colorBox1 title colorBox2'
+    'generationSettings generationSettings generationSettings'
+    'content content content'
+    'footer footer footer'
+}
+
+/*Start of top row grid properties*/
+#title{
+    grid-area: title;
+    justify-self: center;
+    font-family: "Squada One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+
+    background-color: aquamarine;
+    margin-bottom: 20px;
+    padding-left: 100px;
+    padding-right: 100px;
+
+    border: 2px solid black;
+}
+
+#mainContainer::before{
+    content:"";
+    grid-area: colorBox1;
+    background-color: rgb(0, 38, 255);
+        margin-bottom: 20px;
+}
+
+#mainContainer::after{
+    content:"";
+    grid-area: colorBox2;
+    background-color: rgb(0, 38, 255);
+        margin-bottom: 20px;
+}
+
+/*End of top row grid properties*/
+
+
+
+#generationSettings{
+    grid-area: generationSettings;
+    justify-self:center;
+}
+
+select {
+    color: black;
+    background-color: rgb(164, 213, 255);
+}
+
+input{
+    background-color: rgb(164, 213, 255);
+}
+
+#buttonDiv{
+    /*Set grid area and positioning for button div */
+    margin-top: 10px;
+    grid-area: generationSettings;
+    display: flex;
+    flex-direction: column;
+}
+
+#search{
+    /*Increase font size, padding and change background color to blue for search button*/
+    font-size: 25px;
+    font-weight: bolder;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: rgb(122, 122, 238);
+
+    font-family: "Squada One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+}
+
+#content{
+    /*Set grid area to be content box*/
+    grid-area: content;
+    text-align: center;
+
+    /*Creating margin and padding around question, and changing background color*/
+    margin: 0 auto 20px auto; 
+    padding: 16px 20px;
+    max-width: 900px;
+    background-color: #94d8ee;
+
+    /*Creating border around question box*/
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#content h2{
+    text-align: center;
+
+    /*Creating margin and padding around question, and changing background color*/
+    margin: 0 auto 20px auto; 
+    padding: 16px 20px;
+    max-width: 900px;
+    background-color: #94d8ee;
+
+    /*Creating border around question box*/
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#statusText{
+        text-align: center;
+
+    /*Creating margin and padding around question, and changing background color*/
+    margin: 0 auto 20px auto; 
+    padding: 16px 20px;
+    max-width: 600px;
+    background-color: #94d8ee;
+
+    /*Creating border around question box*/
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+
+
+.question {
+    /*Setting up display for flex box with vertical column layout*/
+    display: flex;
+    flex-direction: column;
+    max-width: 750px;
+    width: 100%;
+
+    /*Creating margin and padding around question, and changing background color*/
+    margin: 0 auto 20px auto; 
+    padding: 16px 20px;
+    background-color: #71bed8;
+
+    /*Creating border around question box*/
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/*Set span's order to be -1 to have category on top of page, not question*/
+.question span {
+    order: -1;
+}
+
+#footer{
+    grid-area: footer;
+    content:"";
+    background-color: rgb(226, 213, 255);
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
