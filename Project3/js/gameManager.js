@@ -1,5 +1,8 @@
 "use strict"
 
+import { MainLoop } from "./battleLoop.js";
+
+
 const game = new PIXI.Application();
 
 //Variables for game setup
@@ -8,6 +11,9 @@ let stage;
 
 //Variables for scenes 
 let titleScreen, gameScreen, gameOverScreen;
+
+let card0,card1,card2,card3,card4;
+export let cardList = [card0,card1,card2,card3,card4];
 
 setupGame();
 
@@ -36,7 +42,10 @@ async function setupGame(){
     gameOverScreen.visible = false;
     stage.addChild(gameOverScreen);
 
+
     createBaseScreens();
+
+    MainLoop();
 }
 
 function createBaseScreens(){
@@ -46,7 +55,7 @@ function createBaseScreens(){
     //Creating style for text
     let textStyle = {
         fill: 0xffffff,
-        fontSize: 20,
+        fontSize: 10,
         fontFamily: "Verdana"
     }
 
@@ -86,7 +95,7 @@ function createBaseScreens(){
 
     //On click of button, call method to change to gameScreen
     titleScreenButton.on("pointerup", function(){
-        swapScreens(gameOverScreen)
+        swapScreens(gameScreen)
     });
 
     //On hover over, decrease opacity and restore after leaving
@@ -103,6 +112,27 @@ function createBaseScreens(){
 
 
     /*Start of element creating for game screen*/
+
+    //Creating buttons for cards (temporary set, due to outline needed and shifting to fit space)
+    for (let i = 0; i < cardList.length; i++)
+        {
+            cardList[i] = new PIXI.Text({
+                text: "Card " + i,
+                style: textStyle
+            });
+
+            cardList[i].x = 150 * (i + 1) - cardList[i].width;
+            cardList[i].y = 500
+
+            cardList[i].eventMode = "static";
+            cardList[i].cursor = "pointer";
+
+            //On hover over, decrease opacity and restore after leaving
+            cardList[i].on("pointerover", (e) => (e.target.alpha = 0.7));
+            cardList[i].on("pointerout", (e) => (e.currentTarget.alpha = 1.0));
+
+            gameScreen.addChild(cardList[i]);
+        }
     
     /*End of element creating for game screen */
 
